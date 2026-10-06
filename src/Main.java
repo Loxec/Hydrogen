@@ -1,4 +1,5 @@
 import hydrogen.GameLoop;
+import hydrogen.Sprite;
 import hydrogen.Window;
 
 public class Main {
@@ -17,9 +18,13 @@ public class Main {
 
         gameLoop.setPreferredFPS(60);
 
-        gameLoop.onUpdate(deltaTime -> {
+        // Sprite init
+        Sprite brick = new Sprite("C:\\Users\\lily\\Desktop\\cobblestone_bricks.png",50,50);
 
-            System.out.println(deltaTime);
+
+        gameLoop.getRenderer().getSprite(brick);
+
+        gameLoop.onUpdate(deltaTime -> {
 
         });
 
