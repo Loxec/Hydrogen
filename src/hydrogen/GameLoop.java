@@ -1,7 +1,14 @@
 package hydrogen;
 
+import hydrogen.components.Component;
+import hydrogen.components.Sprite;
+import hydrogen.rendering.DefaultRenderer;
+import hydrogen.rendering.Renderer;
+
 import javax.swing.JPanel;
 import java.awt.Graphics;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameLoop extends JPanel {
 
@@ -10,6 +17,7 @@ public class GameLoop extends JPanel {
         void update(double deltaTime);
     }
 
+    private List<Compound> compounds = new ArrayList<>();
     private volatile int preferredFPS = 60;
     private volatile boolean running;
     private volatile Renderer renderer = new DefaultRenderer();
@@ -90,12 +98,29 @@ public class GameLoop extends JPanel {
         return running;
     }
 
+    public void addCompound(Compound compound) {
+        compounds.add(compound);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
         Renderer currentRenderer = renderer;
+        List<Sprite> sprites = new ArrayList<>();
         if (currentRenderer != null) {
+
+            for(Compound compound : compounds) {
+                for(Component component : compound.getComponents()){
+                    if(component instanceof Sprite){
+                        sprites.add((Sprite) component);
+                    }
+                }
+            }
+
+            for(Sprite sprite : sprites){
+                currentRenderer.addSprite(sprite);
+            }
             currentRenderer.render(g);
         }
     }

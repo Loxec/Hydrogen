@@ -1,4 +1,6 @@
-package hydrogen;
+package hydrogen.rendering;
+
+import hydrogen.components.Sprite;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -23,7 +25,7 @@ public class DefaultRenderer implements Renderer {
     }
 
     @Override
-    public void getSprite(Sprite sprite) {
+    public void addSprite(Sprite sprite) {
         sprites.add(sprite);
     }
 
