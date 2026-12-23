@@ -12,7 +12,7 @@ This index describes the public classes currently under `src/hydrogen`. Hydrogen
 
 ## Startup order
 
-`Main.java` is the runnable example. Its setup follows this order:
+`Demo.java` is the runnable example. Its setup follows this order:
 
 1. Run Swing setup on the event dispatch thread.
 2. Call `Window.applyRecommendedSettings()` before constructing a window.
@@ -25,7 +25,7 @@ The update callback runs on Hydrogen's game thread. Swing window and widget chan
 
 ## Coordinate and asset notes
 
-Sprite positions are screen coordinates in pixels. A `Compound` also stores an `x` and `y`, but the current renderer uses each `Sprite`'s own coordinates; compound coordinates are not applied to its components.
+Sprite positions are local coordinates in pixels. The renderer adds each parent `Compound`'s position when drawing the sprite, so moving a compound moves all its sprite components together.
 
 `Sprite` loads an image from a filesystem path. Relative paths are resolved from the process working directory. The example expects the working directory to be the project root, where `assets/textures/16x16_sprite.png` is located.
 

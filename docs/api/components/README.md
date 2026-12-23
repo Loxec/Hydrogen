@@ -6,16 +6,16 @@
 
 ## `Sprite`
 
-`hydrogen.components.Sprite` loads an image from a file and stores its screen position and scale.
+`hydrogen.components.Sprite` loads an image from a file and stores its local position and scale.
 
 ```java
 Sprite sprite = new Sprite("assets/textures/16x16_sprite.png", 100, 100);
 Sprite largeSprite = new Sprite("assets/textures/16x16_sprite.png", 100, 100, 3);
 ```
 
-The three-argument constructor uses scale `1`. The four-argument constructor takes an integer scale multiplier. Use a positive multiplier.
+The three-argument constructor uses scale `1`. The four-argument constructor accepts a positive integer scale multiplier; a float overload is also available for fractional scaling. The multiplier must be finite and greater than zero.
 
-The path is passed to `new File(path)`, so a relative path is resolved from the process working directory. An unreadable file throws a `RuntimeException` wrapping the `IOException`.
+The path is passed to `new File(path)`, so a relative path is resolved from the process working directory. A missing, unreadable, or unsupported image throws an `IllegalArgumentException` with the original `IOException` as its cause.
 
 ### Accessors and setters
 
@@ -28,11 +28,8 @@ The path is passed to `new File(path)`, so a relative path is resolved from the 
 | `getPath()` | Original path string passed to the constructor. |
 | `getSpriteBufferedImage()` | Original loaded `BufferedImage`. |
 | `getSpriteImage()` | Image scaled to the current multiplier. |
-| `getSpriteLabel()` | A `JLabel` containing an icon made from the loaded image. It is not added to a window automatically. |
 
-The renderer draws the image at the sprite's own `x` and `y`. It converts those float values to integer pixel coordinates when drawing.
+Sprite coordinates are local to the parent compound. The renderer adds the compound position to these coordinates and converts the result to integer pixel coordinates. Sprite loads the image directly; it does not create Swing child widgets or register itself with a renderer.
 
-### Experimental overloads
-
-The source also contains overloads that take a `Renderer` and a trailing `String path1`. The trailing string is currently unused. Prefer the constructors shown above and add sprites to the game through a `Compound` until those overloads are cleaned up.
+The experimental constructors that accepted a renderer and an unused extra path have been removed. Add sprites to compounds and let `GameLoop` pass those compounds to the renderer each paint pass.
 

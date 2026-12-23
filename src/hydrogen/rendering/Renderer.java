@@ -1,13 +1,12 @@
 package hydrogen.rendering;
 
-import hydrogen.components.Sprite;
+import hydrogen.Compound;
 
 import java.awt.*;
+import java.util.List;
 
 public interface Renderer {
 
-    void render(Graphics g);
-
-    void addSprite(Sprite sprite);
+    void render(Graphics g, List<Compound> compounds);
 
 }

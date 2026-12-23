@@ -4,12 +4,14 @@ import hydrogen.components.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Compound {
 
-    private final List<Component> components = new ArrayList<>();
-    private float x;
-    private float y;
+    private final List<Component> components = new CopyOnWriteArrayList<>();
+    private volatile float x;
+    private volatile float y;
 
     public Compound(float x, float y) {
         this.x = x;
@@ -18,11 +20,11 @@ public class Compound {
 
     public Compound(float x, float y, Component component) {
         this(x, y);
-        components.add(component);
+        addComponent(component);
     }
 
     public List<Component> getComponents() {
-        return components;
+        return new ArrayList<>(components);
     }
 
     public float getX() {
@@ -32,9 +34,17 @@ public class Compound {
         return y;
     }
 
-
-    public void addComponent(Component component) {
-        components.add(component);
+    public void setX(float x) {
+        this.x = x;
     }
 
+    public void setY(float y) {
+        this.y = y;
+    }
+
+
+    public void addComponent(Component component) {
+        components.add(Objects.requireNonNull(component, "component"));
+    }
+    public void removeComponent(Component component) {components.remove(Objects.requireNonNull(component, "component"));}
 }
