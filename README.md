@@ -22,6 +22,7 @@ Each API area has its own guide:
 
 - [API index and startup order](docs/api/README.md)
 - [Window](docs/api/window/README.md)
+- [Logger](docs/api/logger/README.md)
 - [Game loop](docs/api/game-loop/README.md)
 - [Compounds](docs/api/compounds/README.md)
 - [Components and sprites](docs/api/components/README.md)
