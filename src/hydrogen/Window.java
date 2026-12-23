@@ -2,6 +2,7 @@ package hydrogen;
 
 import javax.swing.JFrame;
 import javax.swing.UIManager;
+import java.awt.BorderLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -26,8 +27,6 @@ public class Window extends JFrame {
         setSize(width, height);
         setResizable(false);
         setLocationRelativeTo(null);
-        setVisible(true);
-
 
         addWindowListener(new WindowAdapter() {
 
@@ -56,7 +55,7 @@ public class Window extends JFrame {
         this.closeCallback = callback;
     }
 
-    public void applyRecommendedSettings() {
+    public static void applyRecommendedSettings() {
 
         try {
 
@@ -79,7 +78,22 @@ public class Window extends JFrame {
     }
 
     public void setGameLoop(GameLoop gameLoop) {
+        if (this.gameLoop == gameLoop) {
+            return;
+        }
+
+        if (this.gameLoop != null) {
+            getContentPane().remove(this.gameLoop);
+        }
+
         this.gameLoop = gameLoop;
+
+        if (gameLoop != null) {
+            getContentPane().add(gameLoop, BorderLayout.CENTER);
+        }
+
+        revalidate();
+        repaint();
     }
 
     public int getWindowWidth() {

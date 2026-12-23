@@ -13,6 +13,7 @@ public class Sprite {
     private final JLabel SpriteLabel;
     private float x;
     private float y;
+    private float scale_multiplier;
 
     public Sprite(String path,float x,float y) {
 
@@ -25,6 +26,25 @@ public class Sprite {
 
             this.x = x;
             this.y = y;
+            this.scale_multiplier = 1;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public Sprite(String path,float x,float y, int scale_multiplier) {
+
+        try {
+            BufferedImage Sprite = ImageIO.read(new File(path));
+            JLabel SpriteL = new JLabel(new ImageIcon(Sprite));
+
+            SpriteImage = Sprite;
+            SpriteLabel = SpriteL;
+
+            this.x = x;
+            this.y = y;
+            this.scale_multiplier = scale_multiplier;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -35,7 +55,7 @@ public class Sprite {
         return SpriteImage;
     }
     public Image getSpriteImage() {
-        return SpriteImage.getScaledInstance(SpriteImage.getWidth(), SpriteImage.getHeight(), Image.SCALE_SMOOTH);
+        return SpriteImage.getScaledInstance((int) (SpriteImage.getWidth()*scale_multiplier), (int) (SpriteImage.getHeight()*scale_multiplier), Image.SCALE_SMOOTH);
     }
     public JLabel getSpriteLabel() {
         return SpriteLabel;
@@ -47,6 +67,7 @@ public class Sprite {
     public float getY() {
         return y;
     }
+    public float getScaleMultiplier() {return scale_multiplier;}
 
     public void setX(float x) {
         this.x = x;
@@ -54,5 +75,6 @@ public class Sprite {
     public void setY(float y) {
         this.y = y;
     }
+    public void setScaleMultiplier(float scale_multiplier) {this.scale_multiplier = scale_multiplier;}
 
 }
