@@ -27,6 +27,10 @@ Each API area has its own guide:
 - [Components and sprites](docs/api/components/README.md)
 - [Rendering](docs/api/rendering/README.md)
 
+## Security
+
+See the [Security Policy](SECURITY.md) for supported versions and private vulnerability reporting instructions.
+
 ## Project layout
 
 - `src/Main.java` — runnable example
