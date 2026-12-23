@@ -13,6 +13,8 @@ public class Window extends JFrame {
 
     private GameLoop gameLoop;
 
+    private static final Logger logger = new Logger("Hydrogen Window");
+
     @FunctionalInterface
     private interface CloseCallback {
         void close();
@@ -46,6 +48,8 @@ public class Window extends JFrame {
                 gameLoop.stop();
             }
 
+            logger.info(getTitle() + " succesfully closed.");
+
             System.exit(0);
         });
 
@@ -65,9 +69,11 @@ public class Window extends JFrame {
 
         } catch (Exception e) {
 
-            e.printStackTrace();
+            logger.error("Unable to set look and feel. Stacktrace: " + e.getStackTrace());
 
         }
+
+        logger.debug("Recommended settings applied.");
 
         JFrame.setDefaultLookAndFeelDecorated(true);
 
@@ -94,6 +100,8 @@ public class Window extends JFrame {
 
         revalidate();
         repaint();
+
+        logger.info("A game loop has been applied to " + getTitle() + ".");
     }
 
     public int getWindowWidth() {

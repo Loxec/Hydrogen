@@ -4,7 +4,7 @@ Hydrogen is an experimental 2D game engine written in Java. It uses Java Swing a
 
 ## Run the example
 
-`src/Main.java` is the current runnable example. It creates a window and game loop, loads a sprite from `assets/textures/16x16_sprite.png`, adds it to a compound, and starts the game.
+`src/Demo.java` is the current runnable example. It creates a window and game loop, loads a sprite from `assets/textures/16x16_sprite.png`, adds it to a compound, and starts the game.
 
 Run `Main` with the project root as the working directory so the relative sprite path resolves correctly. The example uses Swing, so window setup is scheduled on Swing's event dispatch thread. Game updates run on a separate game thread.
 
@@ -33,7 +33,7 @@ See the [Security Policy](SECURITY.md) for supported versions and private vulner
 
 ## Project layout
 
-- `src/Main.java` — runnable example
+- `src/Demo.java` — runnable example
 - `src/hydrogen/` — window, game loop, and compound classes
 - `src/hydrogen/components/` — component and sprite classes
 - `src/hydrogen/rendering/` — renderer interface and default renderer

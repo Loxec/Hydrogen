@@ -37,11 +37,9 @@ Keep update work short. An uncaught exception in the callback escapes the game t
 | `setPreferredFPS(int)` | Sets the target update rate; values below 1 are clamped to 1. |
 | `getPreferredFPS()` | Returns the configured target rate. |
 
-The loop calls the update callback, requests a repaint, and then sleeps. The configured FPS is a target, not a precise timing guarantee; update work and sleep scheduling affect the actual rate.
+The loop calls the update callback, requests a repaint, and waits for the next frame deadline. It uses nanosecond timing to avoid adding the full update duration to every sleep. The configured FPS remains a target; slow update work or operating-system scheduling can still lower the actual rate. If the callback throws an uncaught exception, the thread stops and the running state is reset so the loop can be started again.
 
 ## Renderer and compounds
 
-`getRenderer()` returns the renderer used when the panel paints. `getDefaultRenderer()` creates a new `DefaultRenderer`; `setRenderer(Renderer)` replaces the active renderer. Set a custom renderer before adding content, or ensure it knows how to draw the components used by your game.
-
-`addCompound(Compound)` stores a compound. During painting, the game loop looks through its components and forwards each `Sprite` to the active renderer. See [Compounds](../compounds/README.md) and [Rendering](../rendering/README.md) for current behavior and limitations.
+`getRenderer()` returns the renderer used when the panel paints. `getDefaultRenderer()` creates a new `DefaultRenderer`; `setRenderer(Renderer)` replaces the active renderer. `addCompound(Compound)` stores a compound. Each paint pass gives the renderer a snapshot of the compounds; the renderer draws their components without registering them in a persistent per-frame list. See [Compounds](../compounds/README.md) and [Rendering](../rendering/README.md) for the rendering contract.
 

@@ -1,6 +1,6 @@
 # Compound API
 
-`hydrogen.Compound` is a basic container for `Component` objects. It stores a position and a mutable list of components.
+`hydrogen.Compound` stores a position and a list of `Component` objects. Its position is the origin for the local coordinates of its components.
 
 ## Constructors
 
@@ -15,23 +15,24 @@ The first constructor creates an empty compound. The second creates a compound a
 
 | Method | Behavior |
 | --- | --- |
-| `getX()` / `getY()` | Return the stored compound position. |
-| `getComponents()` | Returns the live mutable list of components. |
-| `addComponent(Component)` | Adds a component to the list. |
+| `getX()` / `getY()` | Return the compound position. |
+| `setX(float)` / `setY(float)` | Change the compound position. |
+| `getComponents()` | Returns a snapshot of the component list. |
+| `addComponent(Component)` | Adds a component to the compound. |
 
-There is no remove method yet. `getComponents()` exposes the internal list, so changes through that list affect the compound directly.
+There is no remove method yet. Change the component list with `addComponent`; the list returned by `getComponents()` is a snapshot.
 
 ## Position and rendering
 
-The compound position is currently stored as metadata. It is not automatically copied to its components or used by the renderer. Give a `Sprite` the desired screen coordinates when you construct it or change its position with `setX` and `setY`.
+Component positions are local to the compound. The renderer adds the compound position when drawing each sprite. Moving the compound therefore moves all its components without changing their local coordinates.
 
 Add a compound to the game loop to make its sprite components available for rendering:
 
 ```java
-Sprite sprite = new Sprite("assets/textures/16x16_sprite.png", 100, 100, 3);
-Compound brick = new Compound(sprite.getX(), sprite.getY(), sprite);
+Sprite sprite = new Sprite("assets/textures/16x16_sprite.png", 0, 0, 3);
+Compound brick = new Compound(100, 100, sprite);
 gameLoop.addCompound(brick);
 ```
 
-Build or modify compound component lists before the game starts when possible. The list is an ordinary `ArrayList` and is not synchronized for simultaneous edits from the update thread and Swing painting.
+`GameLoop` and `Compound` use thread-safe collections for their lists. Sprite and compound position and scale values are visible across the update and painting threads.
 

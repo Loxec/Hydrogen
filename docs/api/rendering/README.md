@@ -5,19 +5,27 @@
 `hydrogen.rendering.Renderer` is the rendering interface used by `GameLoop`:
 
 ```java
-void render(Graphics graphics);
-void addSprite(Sprite sprite);
+void render(Graphics graphics, List<Compound> compounds);
 ```
 
-`render` draws the renderer's current content. `addSprite` registers a sprite with the renderer. A custom renderer can implement both methods to control how sprites are drawn.
+The list contains the compounds present for the current paint pass. A renderer should draw that input and avoid retaining it as a growing frame-to-frame collection. Implement this method to provide custom rendering.
 
 ## `DefaultRenderer`
 
-`hydrogen.rendering.DefaultRenderer` stores sprites in a list and draws each image at the sprite's `x` and `y` position. It uses the scaled image returned by `Sprite.getSpriteImage()`.
+`hydrogen.rendering.DefaultRenderer` draws each `Sprite` component at its local position, offset by its parent compound's position. Sprite scale is applied when calculating the image dimensions. The renderer does not keep a sprite registry, so repeated Swing paints do not accumulate duplicate sprites.
 
-The renderer currently has no remove or clear method and does not check for duplicate sprites. Every call to `addSprite` appends an entry.
+`GameLoop` passes a snapshot of its compounds to the renderer. Each compound also returns a snapshot of its components, so adding a compound or component during an update does not mutate a collection currently being iterated by painting.
 
-## Current game-loop interaction
+## Example custom renderer
 
-`GameLoop` inspects the components in each added `Compound` while painting and calls `addSprite` for every `Sprite` it finds. Since painting repeats and `DefaultRenderer` keeps every registration, this currently adds the same sprites repeatedly and increases the amount of work over time. This is a known limitation in the current implementation.
+```java
+public final class DebugRenderer implements Renderer {
+    @Override
+    public void render(Graphics graphics, List<Compound> compounds) {
+        // Draw the compounds and components for this paint pass.
+    }
+}
+```
+
+The renderer receives compounds so it can honor their positions and inspect component types. `DefaultRenderer` currently draws `Sprite` components; custom components need a renderer that knows how to draw them.
 
