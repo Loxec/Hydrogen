@@ -46,10 +46,10 @@ The following roadmap outlines the planned development of Hydrogen. Priorities m
 
 Core improvements
 
-- [ ] Improve game loop stability and lifecycle management.
-- [ ] Refine renderer architecture and rendering performance.
-- [ ] Improve error handling and logging across core systems.
-- [ ] Review component and compound responsibilities.
+- [x] Improve game loop stability and lifecycle management.
+- [x] Refine renderer architecture and rendering performance.
+- [x] Improve error handling and logging across core systems.
+- [x] Review component and compound responsibilities.
 
 Input system
 

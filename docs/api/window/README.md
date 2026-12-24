@@ -22,13 +22,13 @@ SwingUtilities.invokeLater(() -> {
 });
 ```
 
-Call `applyRecommendedSettings()` before constructing the first window. It selects the operating system look and feel and enables the default decorated frame style. If Swing cannot apply the look and feel, the exception is printed and construction continues.
+Call `applyRecommendedSettings()` before constructing the first window. It selects the operating system look and feel and enables the default decorated frame style. If Swing cannot apply the look and feel, the exception and stack trace are logged and construction continues.
 
 ## Methods
 
 | Method | Behavior |
 | --- | --- |
-| `setGameLoop(GameLoop)` | Adds the panel to the center of the window. Replaces an existing game loop; passing `null` removes it. |
+| `setGameLoop(GameLoop)` | Adds the panel to the center of the window. Stops and replaces an existing game loop; passing `null` stops and removes it. |
 | `getGameLoop()` | Returns the attached game loop, or `null` if none is attached. |
 | `getWindowWidth()` / `getWindowHeight()` | Return the stored window dimensions. |
 | `setWindowWidth(int)` / `setWindowHeight(int)` | Change one stored dimension and resize the frame. |
@@ -39,5 +39,5 @@ Inherited `JFrame` methods such as `setTitle`, `setResizable`, and `setVisible` 
 
 ## Closing behavior
 
-The window uses `DISPOSE_ON_CLOSE`. After it is closed, its close callback stops the attached game loop and calls `System.exit(0)`, which exits the whole Java process.
+The window uses `DISPOSE_ON_CLOSE`. Closing it stops the attached game loop and disposes that window without calling `System.exit`. Window dimensions must be positive integers.
 

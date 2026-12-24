@@ -17,10 +17,11 @@ The first constructor creates an empty compound. The second creates a compound a
 | --- | --- |
 | `getX()` / `getY()` | Return the compound position. |
 | `setX(float)` / `setY(float)` | Change the compound position. |
-| `getComponents()` | Returns a snapshot of the component list. |
-| `addComponent(Component)` | Adds a component to the compound. |
+| `setPosition(float, float)` | Changes both position coordinates. |
+| `getComponents()` | Returns an immutable snapshot of the component list. |
+| `addComponent(Component)` / `removeComponent(Component)` | Adds or removes a component. Passing `null` throws `NullPointerException`. |
 
-There is no remove method yet. Change the component list with `addComponent`; the list returned by `getComponents()` is a snapshot.
+Coordinates must be finite numbers. The list returned by `getComponents()` cannot be modified; use the compound methods to change membership.
 
 ## Position and rendering
 
@@ -34,5 +35,5 @@ Compound brick = new Compound(100, 100, sprite);
 gameLoop.addCompound(brick);
 ```
 
-`GameLoop` and `Compound` use thread-safe collections for their lists. Sprite and compound position and scale values are visible across the update and painting threads.
+`GameLoop` and `Compound` use thread-safe collections for their lists. Sprite and compound position and scale values are visible across the update and painting threads. A compound owns group membership and world position; each component owns its own local state.
 

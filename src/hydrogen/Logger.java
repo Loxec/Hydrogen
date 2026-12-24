@@ -9,44 +9,42 @@ public class Logger {
     private static final String YELLOW = "\u001B[33m";
     private static final String RED = "\u001B[31m";
     private static final String CYAN = "\u001B[36m";
+    private static final Object OUTPUT_LOCK = new Object();
 
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private final String name;
-    private boolean debugEnabled;
-    private boolean colorEnabled = true;
+    private volatile boolean debugEnabled;
+    private volatile boolean colorEnabled = true;
 
     public Logger() {
         this("Hydrogen logger");
     }
 
     public Logger(String name) {
-        this.name = (name == null || name.isBlank()) ? "Hydrogen logger" : name;
+        this.name = (name == null || name.trim().isEmpty()) ? "Hydrogen logger" : name;
     }
 
     public void info(String message) {
-        log("INFO", message, false);
+        log("INFO", message, null);
     }
 
     public void warning(String message) {
-        log("WARN", message, false);
+        log("WARN", message, null);
     }
 
     public void error(String message) {
-        log("ERROR", message, true);
+        log("ERROR", message, null);
     }
 
     public void error(String message, Throwable cause) {
-        error(message);
-        if (cause != null) {
-            cause.printStackTrace(System.err);
-        }
+        log("ERROR", message, cause);
     }
 
     public void debug(String message) {
         if (debugEnabled) {
-            log("DEBUG", message, false);
+            log("DEBUG", message, null);
         }
     }
 
@@ -66,19 +64,22 @@ public class Logger {
         this.colorEnabled = colorEnabled;
     }
 
-    private void log(String level, String message, boolean error) {
+    private void log(String level, String message, Throwable cause) {
         String timestamp = LocalDateTime.now().format(TIMESTAMP_FORMAT);
-        String output = String.format("[%s] [%s] [%s] %s", timestamp, level, name, message);
-        String color = getColor(level);
-
+        String output = String.format("[%s] [%s] [%s] %s", timestamp, level, name, String.valueOf(message));
         if (colorEnabled) {
-            output = color + output + RESET;
+            output = getColor(level) + output + RESET;
         }
 
-        if (error) {
-            System.err.println(output);
-        } else {
-            System.out.println(output);
+        synchronized (OUTPUT_LOCK) {
+            if ("ERROR".equals(level)) {
+                System.err.println(output);
+                if (cause != null) {
+                    cause.printStackTrace(System.err);
+                }
+            } else {
+                System.out.println(output);
+            }
         }
     }
 

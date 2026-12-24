@@ -25,15 +25,24 @@ public class GameLoop extends JPanel {
     private volatile Renderer renderer = new DefaultRenderer();
     private volatile UpdateCallback updateCallback;
     private Thread gameThread;
+    private boolean restartRequested;
+    private boolean rendererFailureReported;
     private static final Logger logger = new Logger("Hydrogen GameLoop");
 
     public synchronized void start() {
-        if (gameThread != null && gameThread.isAlive()) {
+        if (running) {
             return;
         }
 
+        if (gameThread != null && gameThread.isAlive()) {
+            restartRequested = true;
+            return;
+        }
+
+        restartRequested = false;
         running = true;
         gameThread = new Thread(this::runGameLoop, "Hydrogen Game Thread");
+        gameThread.setDaemon(true);
         gameThread.start();
         logger.info("Hydrogen Game Thread started.");
     }
@@ -55,7 +64,7 @@ public class GameLoop extends JPanel {
 
                 repaint();
 
-                long frameDuration = Math.max(1L, 1_000_000_000L / Math.max(1, preferredFPS));
+                long frameDuration = Math.max(1L, 1_000_000_000L / preferredFPS);
                 nextFrameTime += frameDuration;
                 long remaining = nextFrameTime - System.nanoTime();
                 if (remaining > 0) {
@@ -65,24 +74,37 @@ public class GameLoop extends JPanel {
                     nextFrameTime = System.nanoTime();
                 }
             }
-        } catch (InterruptedException e) {
+        } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
+        } catch (RuntimeException exception) {
+            logger.error("Game update failed; the game loop has stopped.", exception);
         } finally {
+            boolean restart;
             synchronized (this) {
                 if (gameThread == Thread.currentThread()) {
-                    running = false;
                     gameThread = null;
+                    running = false;
                 }
+                restart = restartRequested;
+                restartRequested = false;
+            }
+            if (restart) {
+                start();
             }
         }
     }
 
     public synchronized void stop() {
+        restartRequested = false;
+        if (!running) {
+            return;
+        }
+
         running = false;
         if (gameThread != null) {
             gameThread.interrupt();
-            logger.info("Hydrogen Game Thread stopped.");
         }
+        logger.info("Hydrogen Game Thread stopped.");
     }
 
     public void onUpdate(UpdateCallback callback) {
@@ -95,6 +117,7 @@ public class GameLoop extends JPanel {
 
     public void setRenderer(Renderer renderer) {
         this.renderer = Objects.requireNonNull(renderer, "renderer");
+        rendererFailureReported = false;
         repaint();
     }
 
@@ -123,12 +146,18 @@ public class GameLoop extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
 
-        Renderer currentRenderer = renderer;
-        if (currentRenderer != null) {
-            currentRenderer.render(g, Collections.unmodifiableList(new ArrayList<>(compounds)));
+        List<Compound> snapshot = Collections.unmodifiableList(new ArrayList<>(compounds));
+        try {
+            renderer.render(graphics, snapshot);
+            rendererFailureReported = false;
+        } catch (RuntimeException exception) {
+            if (!rendererFailureReported) {
+                logger.error("Renderer failed while painting the game panel.", exception);
+                rendererFailureReported = true;
+            }
         }
     }
 }

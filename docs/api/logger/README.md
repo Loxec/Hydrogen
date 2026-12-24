@@ -1,6 +1,6 @@
 # Logger API
 
-`hydrogen.Logger` writes timestamped messages to the console. It has no external dependencies and does not write to files.
+`hydrogen.Logger` writes timestamped messages to the console. It has no external dependencies and does not write to files. Writes from multiple logger instances are serialized so messages and stack traces stay together.
 
 ## Create a logger
 

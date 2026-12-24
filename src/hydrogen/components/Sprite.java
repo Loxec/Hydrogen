@@ -14,7 +14,17 @@ public class Sprite implements Component {
     private volatile float x;
     private volatile float y;
     private volatile float scaleMultiplier;
+    private volatile ScaledImage scaledImage;
 
+    private static final class ScaledImage {
+        private final float scale;
+        private final Image image;
+
+        private ScaledImage(float scale, Image image) {
+            this.scale = scale;
+            this.image = image;
+        }
+    }
 
     // Constructor
     public Sprite(String path, float x, float y) {
@@ -27,6 +37,8 @@ public class Sprite implements Component {
 
     public Sprite(String path, float x, float y, float scaleMultiplier) {
         this.path = Objects.requireNonNull(path, "path");
+        requireValidPosition(x, "x");
+        requireValidPosition(y, "y");
         if (!Float.isFinite(scaleMultiplier) || scaleMultiplier <= 0) {
             throw new IllegalArgumentException("scaleMultiplier must be a finite positive number");
         }
@@ -48,10 +60,18 @@ public class Sprite implements Component {
     public BufferedImage getSpriteBufferedImage() {
         return spriteImage;
     }
+
     public Image getSpriteImage() {
-        int width = Math.max(1, Math.round(spriteImage.getWidth() * scaleMultiplier));
-        int height = Math.max(1, Math.round(spriteImage.getHeight() * scaleMultiplier));
-        return spriteImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        float currentScale = scaleMultiplier;
+        ScaledImage current = scaledImage;
+        if (current == null || current.scale != currentScale) {
+            int width = Math.max(1, Math.round(spriteImage.getWidth() * currentScale));
+            int height = Math.max(1, Math.round(spriteImage.getHeight() * currentScale));
+            current = new ScaledImage(currentScale,
+                    spriteImage.getScaledInstance(width, height, Image.SCALE_SMOOTH));
+            scaledImage = current;
+        }
+        return current.image;
     }
     public float getX() {
         return x;
@@ -63,16 +83,24 @@ public class Sprite implements Component {
     public String getPath() {return path;}
 
     public void setX(float x) {
-        this.x = x;
+        this.x = requireValidPosition(x, "x");
     }
     public void setY(float y) {
-        this.y = y;
+        this.y = requireValidPosition(y, "y");
     }
     public void setScaleMultiplier(float scaleMultiplier) {
         if (!Float.isFinite(scaleMultiplier) || scaleMultiplier <= 0) {
             throw new IllegalArgumentException("scaleMultiplier must be a finite positive number");
         }
         this.scaleMultiplier = scaleMultiplier;
+        this.scaledImage = null;
+    }
+
+    private static float requireValidPosition(float position, String name) {
+        if (!Float.isFinite(position)) {
+            throw new IllegalArgumentException(name + " must be finite");
+        }
+        return position;
     }
 
 }
