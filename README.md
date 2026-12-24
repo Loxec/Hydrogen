@@ -39,3 +39,45 @@ See the [Security Policy](SECURITY.md) for supported versions and private vulner
 - `src/hydrogen/components/` — component and sprite classes
 - `src/hydrogen/rendering/` — renderer interface and default renderer
 - `assets/` — example textures
+
+## Roadmap
+
+The following roadmap outlines the planned development of Hydrogen. Priorities may change as the engine evolves.
+
+Core improvements
+
+- [ ] Improve game loop stability and lifecycle management.
+- [ ] Refine renderer architecture and rendering performance.
+- [ ] Improve error handling and logging across core systems.
+- [ ] Review component and compound responsibilities.
+
+Input system
+
+- [ ] Implement keyboard input handling.
+- [ ] Implement mouse input handling.
+- [ ] Provide an API for querying input states and events.
+
+Scene management
+
+- [ ] Introduce a scene management system.
+- [ ] Support scene creation, loading, switching, and unloading.
+- [ ] Define scene lifecycle and update responsibilities.
+
+Resource management
+
+- [ ] Implement centralized resource loading.
+- [ ] Support classpath-based asset loading.
+- [ ] Add resource caching and lifecycle management.
+
+Gameplay systems
+
+- [ ] Implement a basic 2D collision system.
+- [ ] Introduce animation support.
+- [ ] Add camera management.
+- [ ] Provide basic debugging and runtime inspection tools.
+
+Documentation and examples
+
+- [ ] Expand API documentation.
+- [ ] Provide examples for each major engine subsystem.
+- [ ] Document engine architecture and extension points.
