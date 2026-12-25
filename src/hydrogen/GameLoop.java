@@ -31,10 +31,31 @@ public class GameLoop extends JPanel {
     private static final Logger logger = new Logger("Hydrogen GameLoop");
     private final InputManager input_manager = new InputManager();
 
+    public GameLoop(boolean loggerDebugEnabled){
+        setFocusable(true);
+        addKeyListener(input_manager);
+        addFocusListener(input_manager);
+
+        logger.setDebugEnabled(loggerDebugEnabled);
+        input_manager.setLoggerDebugMode(loggerDebugEnabled);
+    }
+
+    public GameLoop(boolean loggerDebugEnabled, boolean inputManagerDebugEnabled){
+        setFocusable(true);
+        addKeyListener(input_manager);
+        addFocusListener(input_manager);
+
+        logger.setDebugEnabled(loggerDebugEnabled);
+        input_manager.setLoggerDebugMode(inputManagerDebugEnabled);
+    }
+
     public GameLoop(){
         setFocusable(true);
         addKeyListener(input_manager);
         addFocusListener(input_manager);
+
+        logger.setDebugEnabled(false);
+        input_manager.setLoggerDebugMode(false);
     }
 
     public synchronized void start() {
@@ -128,6 +149,9 @@ public class GameLoop extends JPanel {
         this.renderer = Objects.requireNonNull(renderer, "renderer");
         rendererFailureReported = false;
         repaint();
+        if(logger.isDebugEnabled()) {
+            logger.info("Renderer has been set.");
+        }
     }
 
     public Renderer getDefaultRenderer() {
@@ -144,6 +168,10 @@ public class GameLoop extends JPanel {
 
     public void setPreferredFPS(int preferredFPS) {
         this.preferredFPS = Math.max(1, preferredFPS);
+
+        if(logger.isDebugEnabled()) {
+            logger.info("Preferred FPS has been set.");
+        }
     }
 
     public boolean isRunning() {
@@ -152,10 +180,18 @@ public class GameLoop extends JPanel {
 
     public void addCompound(Compound compound) {
         compounds.add(Objects.requireNonNull(compound, "compound"));
+
+        if(logger.isDebugEnabled()) {
+            logger.info("Compound has been added: " + compound);
+        }
     }
 
     public void removeCompound(Compound compound) {
         compounds.remove(Objects.requireNonNull(compound, "compound"));
+
+        if(logger.isDebugEnabled()) {
+            logger.info("Renderer has been removed: " + compound);
+        }
     }
 
     @Override

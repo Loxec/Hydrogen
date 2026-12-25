@@ -26,6 +26,18 @@ gameLoop.onUpdate(deltaTime -> {
 
 Keep update work short. A stop request does not wait for a callback that is already running to finish.
 
+GameLoop also have an option for the debug logger, it needs to be precised at the declaration of the instance:
+```java
+GameLoop gameLoop = new GameLoop(true);// Logger debug option
+```
+
+This will activate the debug logger of the `GameLoop` and the `InputManager` associated with it.
+You can still disable the debug logger of the `InputManager`:
+
+```java
+GameLoop gameLoop = new GameLoop(true,false);// Logger debug option + InputManager logger debug option
+```
+
 ## Lifecycle and timing
 
 | Method | Behavior |

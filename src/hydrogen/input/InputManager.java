@@ -1,5 +1,7 @@
 package hydrogen.input;
 
+import hydrogen.Logger;
+
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.event.KeyEvent;
@@ -14,8 +16,19 @@ public class InputManager implements KeyListener, FocusListener {
 
     private final Set<Integer> pressedKeys = new HashSet<>();
     private final Set<Integer> justPressedKeys = new HashSet<>();
+    private static final Logger logger = new Logger("Hydrogen InputManager");
+    private boolean loggerDebugMode = false;
 
     public InputManager() {
+    }
+
+    public void setLoggerDebugMode(boolean loggerDebugMode) {
+        this.loggerDebugMode = loggerDebugMode;
+        logger.setDebugEnabled(loggerDebugMode);
+    }
+
+    public boolean getLoggerDebugMode(){
+        return this.loggerDebugMode;
     }
 
     @Override
@@ -28,6 +41,10 @@ public class InputManager implements KeyListener, FocusListener {
 
         if (pressedKeys.add(keyCode)) {
             justPressedKeys.add(keyCode);
+        }
+
+        if(logger.isDebugEnabled()) {
+            logger.info("Key has been pressed: " + e.getKeyCode());
         }
     }
 
@@ -79,15 +96,26 @@ public class InputManager implements KeyListener, FocusListener {
 
     public synchronized void update() {
         justPressedKeys.clear();
+
+        if(logger.isDebugEnabled()) {
+            logger.info("Updated");
+        }
     }
 
     @Override
     public synchronized void focusGained(FocusEvent e) {
+        if(logger.isDebugEnabled()) {
+            logger.info("Focus gained.");
+        }
     }
 
     @Override
     public synchronized void focusLost(FocusEvent e) {
         pressedKeys.clear();
         justPressedKeys.clear();
+
+        if(logger.isDebugEnabled()) {
+            logger.info("Focus lost.");
+        }
     }
 }
