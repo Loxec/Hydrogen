@@ -7,6 +7,7 @@ This index describes the public classes currently under `src/hydrogen`. Hydrogen
 - [Window](window/README.md): create and configure the Swing window.
 - [Logger](logger/README.md): write timestamped console messages.
 - [Game loop](game-loop/README.md): updates, timing, start and stop, and compounds.
+- [Input](input/README.md): keyboard state and movement direction helpers.
 - [Compounds](compounds/README.md): group components and store a position.
 - [Components and sprites](components/README.md): the component marker and image sprites.
 - [Rendering](rendering/README.md): renderer interfaces and the built-in renderer.

@@ -3,7 +3,10 @@ import hydrogen.GameLoop;
 import hydrogen.Logger;
 import hydrogen.components.Sprite;
 import hydrogen.Window;
+import hydrogen.input.InputManager;
+import hydrogen.input.Key;
 
+import java.awt.geom.Point2D;
 import javax.swing.SwingUtilities;
 
 public class Demo {
@@ -13,7 +16,7 @@ public class Demo {
     }
 
     private static void startGame() {
-        // First we make our window to hold our game and logger
+        // First we make our window to hold our game and make a logger
         Window.applyRecommendedSettings();
         Window window = new Window();
         Logger logger = new Logger("Game");
@@ -26,6 +29,9 @@ public class Demo {
         GameLoop gameLoop = new GameLoop();
         window.setGameLoop(gameLoop);
         logger.info("Starting the game.");
+
+        // We get the InputManager
+        InputManager input = gameLoop.getInput_manager();
 
         // Just to make everything more smooth yk
         gameLoop.setPreferredFPS(60);
@@ -42,10 +48,19 @@ public class Demo {
         Compound brick = new Compound(100, 100, brickSprite);
         gameLoop.addCompound(brick);
 
+        // VARIABLES
+        int SPEED = 5;
 
         // The update loop, where you game work
         gameLoop.onUpdate(deltaTime -> {
-            // nothing to put here for now :(
+            Point2D.Float direction = input.getDirection(
+                    Key.LEFT,
+                    Key.RIGHT,
+                    Key.FORWARD,
+                    Key.BACKWARD,
+                    true // Normalize diagonal movement so it is not faster.
+            );
+            brick.move(direction.x * SPEED, direction.y * SPEED);
         });
 
         window.setVisible(true);

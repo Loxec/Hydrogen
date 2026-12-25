@@ -24,6 +24,7 @@ Each API area has its own guide:
 - [Window](docs/api/window/README.md)
 - [Logger](docs/api/logger/README.md)
 - [Game loop](docs/api/game-loop/README.md)
+- [Input](docs/api/input/README.md)
 - [Compounds](docs/api/compounds/README.md)
 - [Components and sprites](docs/api/components/README.md)
 - [Rendering](docs/api/rendering/README.md)
@@ -53,9 +54,9 @@ Core improvements
 
 Input system
 
-- [ ] Implement keyboard input handling.
+- [x] Implement keyboard input handling.
 - [ ] Implement mouse input handling.
-- [ ] Provide an API for querying input states and events.
+- [x] Provide an API for querying input states and events.
 
 Scene management
 
@@ -78,6 +79,6 @@ Gameplay systems
 
 Documentation and examples
 
-- [ ] Expand API documentation.
+- [x] Expand API documentation.
 - [ ] Provide examples for each major engine subsystem.
 - [ ] Document engine architecture and extension points.

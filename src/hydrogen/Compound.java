@@ -43,6 +43,11 @@ public class Compound {
         this.y = requireFinite(y, "y");
     }
 
+    public void move(float dx, float dy) {
+        this.x = requireFinite(x + dx, "x");
+        this.y = requireFinite(y + dy, "y");
+    }
+
     public void setPosition(float x, float y) {
         float validX = requireFinite(x, "x");
         float validY = requireFinite(y, "y");

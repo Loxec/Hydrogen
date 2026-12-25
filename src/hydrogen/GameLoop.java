@@ -1,5 +1,6 @@
 package hydrogen;
 
+import hydrogen.input.InputManager;
 import hydrogen.rendering.DefaultRenderer;
 import hydrogen.rendering.Renderer;
 
@@ -28,6 +29,13 @@ public class GameLoop extends JPanel {
     private boolean restartRequested;
     private boolean rendererFailureReported;
     private static final Logger logger = new Logger("Hydrogen GameLoop");
+    private final InputManager input_manager = new InputManager();
+
+    public GameLoop(){
+        setFocusable(true);
+        addKeyListener(input_manager);
+        addFocusListener(input_manager);
+    }
 
     public synchronized void start() {
         if (running) {
@@ -62,6 +70,7 @@ public class GameLoop extends JPanel {
                     callback.update(deltaTime);
                 }
 
+                input_manager.update();
                 repaint();
 
                 long frameDuration = Math.max(1L, 1_000_000_000L / preferredFPS);
@@ -127,6 +136,10 @@ public class GameLoop extends JPanel {
 
     public int getPreferredFPS() {
         return preferredFPS;
+    }
+
+    public InputManager getInput_manager() {
+        return input_manager;
     }
 
     public void setPreferredFPS(int preferredFPS) {
